@@ -1,0 +1,30 @@
+{
+  "name": "solmat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -r dev",
+    "build": "pnpm -r --if-present build",
+    "test": "vitest run",
+    "prepare": "lefthook install",
+    "lint": "oxlint --fix .",
+    "format": "oxfmt --write .",
+    "type-check": "tsc --noEmit && pnpm -r type-check",
+    "check": "pnpm lint && pnpm format"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
+    "@solmat/oxlint-config": "workspace:*",
+    "@solmat/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "lefthook": "^2.3.1",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typescript": "catalog:",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

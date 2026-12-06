@@ -1,0 +1,3 @@
+{
+  "extends": "@solmat/typescript-config/tsconfig.base.json"
+}
