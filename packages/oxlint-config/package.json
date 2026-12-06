@@ -1,0 +1,16 @@
+{
+  "name": "@solmat/oxlint-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./oxlint.config": "./oxlint.config.ts",
+    "./oxfmt.config": "./oxfmt.config.ts"
+  },
+  "scripts": {
+    "type-check": "tsc -b --noEmit"
+  },
+  "devDependencies": {
+    "@solmat/typescript-config": "workspace:*"
+  }
+}
