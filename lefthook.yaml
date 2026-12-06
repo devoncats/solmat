@@ -1,0 +1,26 @@
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm commitlint --edit {1}
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: oxlint
+      # oxlint exits 1 when it gets no lintable files, so only pass it JS/TS.
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+      run: pnpm oxlint --fix {staged_files}
+      stage_fixed: true
+
+    - name: oxfmt
+      run: pnpm oxfmt --write {staged_files}
+      stage_fixed: true
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: typecheck
+      run: pnpm type-check
+
+    - name: test
+      run: pnpm test
